@@ -30,13 +30,12 @@
   --shadow-light-100: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-dark-100: 0 1px 3px rgb(0 0 0 / 0.3);
   
-
-
-  
-
   /* 2. Define background images using --background-image-* */
   --background-image-auth-dark: url("/images/dark-bg.png");
   --background-image-auth-light: url("/images/light-bg.png");
+
+  --radius-2:8px;
+  --radius--1.5:6px;
 
 
 }
@@ -163,7 +162,7 @@ body {
   .light-border {
     @apply border-light-800 dark:border-dark-300;
   }
-
+  
   .light-border-2 {
     @apply border-light-700 dark:border-dark-400;
   }
