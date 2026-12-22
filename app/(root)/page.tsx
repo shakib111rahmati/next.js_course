@@ -14,6 +14,7 @@ export default function Home(){
         }}
       >
         <button type="submit">log out</button>
+   
       </form>
     </>
   );

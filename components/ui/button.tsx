@@ -30,6 +30,7 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        responsive:"h-12 w-full min-w-0 border placeholder primary-gradient bg-light-gradient_dark light-border rounded-2 px-2.5 py-1 text-base "
       },
     },
     defaultVariants: {
@@ -54,4 +55,4 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+export  { Button, buttonVariants }

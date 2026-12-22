@@ -1,9 +1,20 @@
-import React from 'react'
+"use client";
 
-function SingUp() {
+import { useRef } from "react";
+
+export default function Counter() {
+  const countRef = useRef(0);
+
+  function handleClick() {
+    countRef.current += 1;
+
+    console.log(countRef.current);
+  }
   return (
-    <div>SingUp</div>
-  )
-}
+    <div>
+      <button onClick={handleClick}>Click Me</button>
 
-export default SingUp
+      <p>{countRef.current}</p>
+    </div>
+  );
+}
