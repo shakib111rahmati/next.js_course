@@ -11,13 +11,18 @@ export const sidebarLinks = [
   },
   {
     imgURL: "/icons/star.svg",
-    route: "/collection",
+    route: "/collections",
     lable: "collection",
   },
   {
     imgURL: "/icons/findjob.svg",
-    route: "/jobs",
+    route: "/find-job",
     lable: "Find Job",
+  },
+  {
+    imgURL: "/icons/tag.svg",
+    route: "/tags",
+    lable: "Tags",
   },
   {
     imgURL: "/icons/comunities.svg",
@@ -26,7 +31,7 @@ export const sidebarLinks = [
   },
   {
     imgURL: "/icons/ask.svg",
-    route: "/ask-question",
+    route: "/ask",
     lable: "Ask a question",
   },
 ];
