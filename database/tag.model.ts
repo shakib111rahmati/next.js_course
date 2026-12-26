@@ -7,8 +7,8 @@ export interface ITag {
 
 const TagSchema = new Schema<ITag>(
   {
-    name: { String, required: true, unique: true },
-    questions: { type: Number, defaulte: 0 },
+    name: { type: String, required: true, unique: true },
+    questions: { type: Number, default: 0 },
   },
   { timestamps: true },
 );

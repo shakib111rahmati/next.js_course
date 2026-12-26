@@ -1,13 +1,13 @@
 import { model, models, Schema, Types } from "mongoose";
 
-export interface IInteraction {
+export interface Interaction {
   user: Types.ObjectId;
   action: String;
   actionId: Types.ObjectId;
   actionType: "question" | "answer";
 }
 
-const InteractionSchema = new Schema<IInteraction>(
+const InteractionSchema = new Schema<Interaction>(
   {
     user: { type: Schema.Types.ObjectId, required: true },
     action: { type: String, required: true },
@@ -17,5 +17,5 @@ const InteractionSchema = new Schema<IInteraction>(
   { timestamps: true },
 );
 const Interaction =
-  models?.Interaction || model<IInteraction>("Interaction", InteractionSchema);
+  models?.Interaction || model<Interaction>("Interaction", InteractionSchema);
 export default Interaction;
