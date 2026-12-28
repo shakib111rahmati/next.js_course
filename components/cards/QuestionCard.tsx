@@ -1,11 +1,33 @@
+"use client";
+
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import ROUTES from "@/constants/routes";
 import { getTimeStamp } from "@/lib/utils";
 
 import TagCard from "./TagCard";
 import Metric from "../Metric";
+
+interface Tag {
+  _id: string;
+  name: string;
+}
+
+interface Question {
+  _id: string;
+  title: string;
+  tags: Tag[];
+  author: {
+    _id: string;
+    name: string;
+    image: string;
+  };
+  createdAt: Date;
+  upvotes: number;
+  answers: number;
+  views: number;
+}
 
 interface Props {
   question: Question;
@@ -14,12 +36,20 @@ interface Props {
 const QuestionCard = ({
   question: { _id, title, tags, author, createdAt, upvotes, answers, views },
 }: Props) => {
+  // 1. Create state for relative time
+  const [timeAgo, setTimeAgo] = useState("");
+
+  // 2. Calculate time after component mounts
+  useEffect(() => {
+    setTimeAgo(getTimeStamp(createdAt, new Date()));
+  }, [createdAt]);
+
   return (
     <div className="card-wrapper rounded-[10px] p-9 sm:px-11">
       <div className="flex flex-col-reverse items-start justify-between gap-5 sm:flex-row">
         <div>
           <span className="subtle-regular text-dark400_light700 line-clamp-1 flex sm:hidden">
-            {getTimeStamp(createdAt)}
+            {timeAgo}
           </span>
 
           <Link href={ROUTES.QUESTION(_id)}>
@@ -41,7 +71,7 @@ const QuestionCard = ({
           imgUrl={author.image}
           alt={author.name}
           value={author.name}
-          title={`• asked ${getTimeStamp(createdAt)}`}
+          title={`• asked ${timeAgo}`}
           href={ROUTES.PROFILE(author._id)}
           textStyles="body-medium text-dark400_light700"
           isAuthor
@@ -55,6 +85,7 @@ const QuestionCard = ({
             title=" Votes"
             textStyles="small-medium text-dark400_light800"
           />
+
           <Metric
             imgUrl="/icons/message.svg"
             alt="answers"
@@ -62,6 +93,7 @@ const QuestionCard = ({
             title=" Answers"
             textStyles="small-medium text-dark400_light800"
           />
+
           <Metric
             imgUrl="/icons/eye.svg"
             alt="views"

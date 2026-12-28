@@ -31,7 +31,7 @@ export const sidebarLinks = [
   },
   {
     imgURL: "/icons/ask.svg",
-    route: "/ask",
+    route: "/ask-question",
     lable: "Ask a question",
   },
 ];
