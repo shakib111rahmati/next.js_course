@@ -36,7 +36,7 @@ const RightSidebar = () => {
               <p className="body-medium text-dark500_light700">{title}</p>
 
               <Image
-                src="/icons/chevron-right.svg"
+                src="/icons/right.svg"
                 alt="Chevron"
                 width={20}
                 height={20}

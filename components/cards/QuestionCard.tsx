@@ -95,7 +95,7 @@ const QuestionCard = ({
           />
 
           <Metric
-            imgUrl="/icons/eye.svg"
+            imgUrl="/icons/eyess.svg"
             alt="views"
             value={views}
             title=" Views"
