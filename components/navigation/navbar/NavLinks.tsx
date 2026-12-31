@@ -1,15 +1,22 @@
 "use client";
 
-import { sidebarLinks } from "@/constants";
 import Image from "next/image";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import React from "react";
 
-function NavLinks({ isMobileNav = false }: { isMobileNav?: boolean }) {
+import { SheetClose } from "@/components/ui/sheet";
+import { sidebarLinks } from "@/constants";
+import { cn } from "@/lib/utils";
+
+const NavLinks = ({
+  isMobileNav = false,
+  userId,
+}: {
+  isMobileNav?: boolean;
+  userId?: string;
+}) => {
   const pathname = usePathname();
-  const userId = 1;
 
   return (
     <>
@@ -52,10 +59,14 @@ function NavLinks({ isMobileNav = false }: { isMobileNav?: boolean }) {
           </Link>
         );
 
-        return LinkComponent;
+        return isMobileNav ? (
+          <SheetClose key={item.route}>{LinkComponent}</SheetClose>
+        ) : (
+          <React.Fragment key={item.route}>{LinkComponent}</React.Fragment>
+        );
       })}
     </>
   );
-}
+};
 
 export default NavLinks;

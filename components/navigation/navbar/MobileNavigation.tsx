@@ -1,6 +1,9 @@
-"use client";
-import React from "react";
+import { LogOut } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+
+import { auth, signOut } from "@/auth";
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetClose,
@@ -8,19 +11,22 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import Link from "next/link";
 import ROUTES from "@/constants/routes";
-import NavLinks from "./NavLinks"; // Use relative path or @/ alias
 
-function MobileNavigation() {
+import NavLinks from "./NavLinks";
+
+const MobileNavigation = async () => {
+  const session = await auth();
+  const userId = session?.user?.id;
+
   return (
     <Sheet>
       <SheetTrigger>
         <Image
-          src="/icons/hambergerMenu.svg"
-          alt="menu"
+          src="/icons/hamburger.svg"
           width={36}
           height={36}
+          alt="Menu"
           className="invert-colors sm:hidden"
         />
       </SheetTrigger>
@@ -30,11 +36,18 @@ function MobileNavigation() {
       >
         <SheetTitle className="hidden">Navigation</SheetTitle>
         <Link href="/" className="flex items-center gap-1">
-          <Image src="/images/logo.svg" alt="logo" width={23} height={23} />
+          <Image
+            src="/images/site-logo.svg"
+            width={23}
+            height={23}
+            alt="Logo"
+          />
+
           <p className="h2-bold font-space-grotesk text-dark-100 dark:text-light-900">
             Dev<span className="text-primary-500">Flow</span>
           </p>
         </Link>
+
         <div className="no-scrollbar flex h-[calc(100vh-80px)] flex-col justify-between overflow-y-auto">
           <SheetClose>
             <section className="flex h-full flex-col gap-6 pt-16">
@@ -43,28 +56,48 @@ function MobileNavigation() {
           </SheetClose>
 
           <div className="flex flex-col gap-3">
-            <SheetClose asChild>
-              <Link href={ROUTES.SIGN_IN}>
-                <button className="small-medium btn-secondary min-h-[41px] w-full rounded-lg px-4 py-3 shadow-none">
-                  <span className="primary-text-gradient">Log In</span>
-                </button>
-              </Link>
-            </SheetClose>
-            <SheetClose asChild>
-              <Link href={ROUTES.SIGN_UP}>
-                <button
-                  className="
-small-medium light-border-2 btn-tertiary text-dark-400_light900 min-h-[41px] w-full rounded-lg px-4 py-3 shadow-none"
+            {userId ? (
+              <SheetClose>
+                <form
+                  action={async () => {
+                    "use server";
+
+                    await signOut();
+                  }}
                 >
-                  <span className="primary-text-gradient">Sign Up</span>
-                </button>
-              </Link>
-            </SheetClose>
+                  <Button
+                    type="submit"
+                    className="base-medium w-fit !bg-transparent px-4 py-3"
+                  >
+                    <LogOut className="size-5 text-black dark:text-white" />
+                    <span className="text-dark300_light900">Logout</span>
+                  </Button>
+                </form>
+              </SheetClose>
+            ) : (
+              <>
+                <SheetClose>
+                  <Link href={ROUTES.SIGN_IN}>
+                    <Button className="small-medium btn-secondary min-h-[41px] w-full rounded-lg px-4 py-3 shadow-none">
+                      <span className="primary-text-gradient">Log In</span>
+                    </Button>
+                  </Link>
+                </SheetClose>
+
+                <SheetClose>
+                  <Link href={ROUTES.SIGN_UP}>
+                    <Button className="small-medium light-border-2 btn-tertiary text-dark400_light900 min-h-[41px] w-full rounded-lg border px-4 py-3 shadow-none">
+                      Sign Up
+                    </Button>
+                  </Link>
+                </SheetClose>
+              </>
+            )}
           </div>
         </div>
       </SheetContent>
     </Sheet>
   );
-}
+};
 
 export default MobileNavigation;
